@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Профиль Репетитора: Нехлопочина Олеся Анатольевна</title>
+    <style>
+   
+      :root {
+        --primary-green: #16a34a;
+        --primary-green-dark: #15803d;
+        --primary-green-light: #dcfce7;
+        --bg-page: #f8fafc;
+        --bg-card: #ffffff;
+        --text-main: #1f2937;
+        --text-secondary: #4b5563;
+        --accent-yellow: #eab308;
+        --blue-light-bg: #eff6ff;
+        --blue-border: #3b82f6;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-page);
+        margin: 0;
+        padding: 20px;
+        color: var(--text-main);
+        line-height: 1.5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      .container {
+        max-width: 1024px;
+        margin: 0 auto;
+      }
+
+      .section {
+        background-color: var(--bg-card);
+        border-radius: 16px;
+        padding: 32px;
+        margin-bottom: 32px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        margin: 0 0 8px 0;
+        color: var(--text-main);
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 1.875rem;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 24px;
+        color: var(--text-main);
+      }
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+        color: var(--text-main);
+      }
+      p {
+        margin: 0 0 12px 0;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .font-bold {
+        font-weight: 700;
+      }
+
+      .lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 80%;
+        max-height: 80vh;
+        border-radius: 8px;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        cursor: default;
+      }
+
+      .profile-header {
+        display: flex;
+        gap: 32px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .profile-photo-wrapper {
+        position: relative;
+        cursor: zoom-in;
+      }
+
+      .profile-photo-wrapper:hover::after {
+        content: "🔍";
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        background: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .profile-photo {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #10b981;
+        flex-shrink: 0;
+      }
+
+      .profile-main-info {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .rating-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .star {
+        color: var(--accent-yellow);
+        font-size: 1.5rem;
+      }
+
+      .rating-val {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+      .utp-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .utp-list li {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+      }
+      .utp-icon {
+        margin-right: 12px;
+        font-size: 1.25rem;
+        color: var(--primary-green);
+      }
+
+      .cta-box {
+        background-color: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        padding: 24px;
+        width: 100%;
+        max-width: 320px;
+        margin-top: 0;
+      }
+
+      .btn-primary {
+        display: block;
+        width: 100%;
+        background-color: var(--primary-green);
+        color: white;
+        font-weight: 700;
+        text-align: center;
+        padding: 14px 24px;
+        border-radius: 12px;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        background-color: var(--primary-green-dark);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        gap: 24px;
+        text-align: center;
+      }
+
+      .stat-card {
+        background-color: #f9fafb;
+        padding: 24px;
+        border-radius: 12px;
+        border-top: 4px solid var(--primary-green);
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        line-height: 1;
+      }
+
+      .results-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .result-item {
+        background-color: var(--primary-green-light);
+        color: #064e3b;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      .benefits-section {
+        background-color: var(--blue-light-bg);
+      }
+
+      .benefits-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .benefits-image-wrapper {
+        width: 100%;
+        height: 300px;
+      }
+
+      .benefits-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .benefit-card {
+        background-color: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .benefit-icon {
+        font-size: 2rem;
+        margin-right: 16px;
+        line-height: 1;
+      }
+
+      .method-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .method-intro {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .method-photo {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        object-fit: cover;
+      }
+
+      .method-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .method-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .quote-box {
+        background-color: #fefce8;
+        padding: 16px;
+        border-radius: 8px;
+        margin-top: 12px;
+        font-style: italic;
+        color: #4b5563;
+        border-left: 4px solid var(--accent-yellow);
+      }
+
+      .cases-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      
+      .case-card {
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #e5e7eb;
+      }
+
+      .case-info-side {
+        padding: 24px;
+        flex: 1;
+      }
+      .case-img-side {
+        width: 100%;
+        background-color: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .case-student-photo {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      .case-badge {
+        display: inline-block;
+        background-color: #dbeafe;
+        color: #1e40af;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+      }
+
+      .case-result-row {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        padding: 12px;
+        background: #f9fafb;
+        border-radius: 8px;
+      }
+
+      .education-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .diplomas-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .diploma-row-three {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .diploma-img-three {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+        cursor: pointer;
+      }
+
+      .diploma-row-one {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .diploma-img-one-hor {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.2s;
+        cursor: pointer;
+      }
+
+      .footer-cta {
+        background-color: var(--primary-green);
+        color: white;
+        text-align: center;
+        padding: 40px 24px;
+        border-radius: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .results-list {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        h1 {
+          font-size: 2.5rem;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .diploma-row-three {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 768px) {
+        .profile-header {
+          flex-wrap: nowrap;
+        }
+
+        .benefits-container {
+          flex-direction: row;
+          align-items: stretch;
+        }
+        .benefits-grid {
+          flex: 1;
+          grid-template-columns: 1fr 1fr;
+        }
+        .benefits-image-wrapper {
+          flex: 0 0 300px;
+          height: auto;
+        }
+        .benefits-photo {
+          height: 100%;
+        }
+
+        .method-intro {
+          flex-direction: row;
+          align-items: flex-start;
+        }
+        .method-photo {
+          width: 250px;
+          margin-right: 20px;
+        }
+
+        .case-card {
+          flex-direction: row;
+          align-items: stretch;
+        }
+        .case-info-side {
+          flex: 1;
+        }
+        .case-img-side {
+          flex: 0 0 50%;
+          max-width: 50%;
+          border-left: 1px solid #e5e7eb;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .diploma-row-three {
+          grid-template-columns: 1fr;
+        }
+        .diploma-row-one {
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Full size"
+        onclick="event.stopPropagation()"
+      />
+    </div>
+
+    <div class="container">
+      <header class="section">
+        <div class="profile-header">
+          <div
+            class="profile-photo-wrapper"
+            onclick="openLightbox('img/Портрет 1.webp')"
+          >
+            <img
+              src="img/Портрет 1.webp"
+              alt="Нехлопочина Олеся Анатольевна"
+              class="profile-photo"
+            />
+          </div>
+
+          <div class="profile-main-info">
+            <h1>Нехлопочина Олеся Анатольевна</h1>
+            <p
+              style="
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: var(--primary-green-dark);
+                margin-bottom: 12px;
+              "
+            >
+              Репетитор по подготовке к ЕГЭ по русскому языку
+            </p>
+
+            <div class="rating-badge">
+              <span class="star">★</span>
+              <span class="rating-val">5.0</span>
+            </div>
+
+            <ul class="utp-list">
+              <li>
+                <span class="utp-icon">🚀</span
+                ><span>Подготовка к ЕГЭ на <b>80+ баллов даже с нуля</b></span>
+              </li>
+              <li>
+                <span class="utp-icon">✍️</span
+                ><span>Написание сочинения ЕГЭ на <b>22/22</b></span>
+              </li>
+              <li>
+                <span class="utp-icon">🎓</span
+                ><span>Красный диплом <b>МГУ им. М.В. Ломоносова</b></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cta-box">
+            <h3 class="text-center">Хотите сдать ЕГЭ на максимум?</h3>
+            <p
+              class="text-center"
+              style="font-size: 0.875rem; color: var(--text-secondary)"
+            >
+              Запишитесь на пробное занятие.
+            </p>
+            <a href="#form" class="btn-primary">Начать готовиться</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2
+          style="
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+            color: var(--primary-green-dark);
+          "
+        >
+          Мои ученики — моя гордость!
+        </h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">96</div>
+            <div class="stat-desc">Максимальный балл ЕГЭ 2025</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">70+</div>
+            <div class="stat-desc">Учеников успешно сдали экзамен</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">4 года</div>
+            <div class="stat-desc">Опыта преподавания</div>
+          </div>
+        </div>
+        <div style="margin-top: 32px">
+          <h3>Результаты учеников ЕГЭ 2025:</h3>
+          <ul class="results-list">
+            <li class="result-item">96 баллов</li>
+            <li class="result-item">94 балла</li>
+            <li class="result-item">94 балла</li>
+            <li class="result-item">86 баллов</li>
+            <li class="result-item">83 балла</li>
+            <li class="result-item">81 балл</li>
+            <li class="result-item">81 балл</li>
+            <li class="result-item">78 баллов</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section benefits-section">
+        <h2 class="text-center">Почему выбирают меня?</h2>
+
+        <div class="benefits-container">
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <span class="benefit-icon">📝</span>
+              <div>
+                <p class="font-bold">Показываю «скелет» экзамена</p>
+                <p style="font-size: 0.875rem; color: var(--text-secondary)">
+                  Убираем лишнюю теорию. Учим только то, что реально нужно.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <span class="benefit-icon">💡</span>
+              <div>
+                <p class="font-bold">Инсайды от экспертов</p>
+                <p style="font-size: 0.875rem; color: var(--text-secondary)">
+                  Знаю все "ловушки" ЕГЭ и учу их обходить.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <span class="benefit-icon">🗣️</span>
+              <div>
+                <p class="font-bold">Сложное — простыми словами</p>
+                <p style="font-size: 0.875rem; color: var(--text-secondary)">
+                  От сложноподчиненных предложений до паронимов.
+                </p>
+              </div>
+            </div>
+            <div class="benefit-card">
+              <span class="benefit-icon">✅</span>
+              <div>
+                <p class="font-bold">Поддержка 24/7</p>
+                <p style="font-size: 0.875rem; color: var(--text-secondary)">
+                  Всегда на связи в чате.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefits-image-wrapper">
+            <img
+              src="img/Портрет 3.webp"
+              alt="Олеся Анатольевна"
+              class="benefits-photo"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 style="color: var(--primary-green-dark)">
+          Как проходит наше обучение?
+        </h2>
+
+        <div class="method-wrapper">
+          <div class="method-intro">
+            <img
+              src="img/Портрет 2.webp"
+              alt="Олеся Анатольевна на уроке"
+              class="method-photo"
+              onclick="openLightbox(this.src)"
+            />
+
+            <div>
+              <h3>💻 Формат занятий</h3>
+              <p>
+                Я провожу занятия <b>дистанционно</b>, что позволяет экономить
+                ваши силы и время.
+              </p>
+              <p>Доступны форматы:</p>
+              <ul style="padding-left: 20px; margin-bottom: 20px">
+                <li>Индивидуально</li>
+                <li>В паре</li>
+                <li>В мини-группах</li>
+              </ul>
+              <div class="quote-box">
+                "Мне пытались объяснить эту тему 10 репетиторов, а после 10
+                минут вашего объяснения я понял все!"
+              </div>
+            </div>
+          </div>
+
+          <div class="method-grid">
+            <div class="method-item">
+              <span
+                style="
+                  font-size: 2rem;
+                  margin-right: 12px;
+                  color: var(--primary-green-dark);
+                "
+                >🗓️</span
+              >
+              <div>
+                <p class="font-bold" style="margin-bottom: 4px">
+                  Индивидуальный план
+                </p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary)">
+                  Четкий график по всем темам и регулярные тесты для
+                  отслеживания прогресса.
+                </p>
+              </div>
+            </div>
+            <div class="method-item">
+              <span
+                style="
+                  font-size: 2rem;
+                  margin-right: 12px;
+                  color: var(--primary-green-dark);
+                "
+                >🎯</span
+              >
+              <div>
+                <p class="font-bold" style="margin-bottom: 4px">
+                  Полная вовлеченность
+                </p>
+                <p style="font-size: 0.9rem; color: var(--text-secondary)">
+                  Ученик активно работает на уроке: пишет, решает, рассуждает.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background-color: #f9fafb">
+        <h2 class="text-center">Реальные истории успеха</h2>
+        <div class="cases-grid">
+          <div class="case-card">
+            <div class="case-info-side">
+              <span class="case-badge">Полина, 11 класс</span>
+              <h3 style="color: var(--blue-border); margin-top: 0">
+                Результат: 94 балла
+              </h3>
+              <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 20px">
+                Курс подготовки: 9 месяцев
+              </p>
+
+              <div class="case-result-row">
+                <span style="font-size: 1.5rem; margin-right: 12px">❌</span>
+                <div>
+                  <b>Точка А (До):</b>
+                  <p style="font-size: 0.9rem; margin: 0">
+                    Забывалась теория, трудно решала тестовую часть.
+                  </p>
+                </div>
+              </div>
+              <div class="case-result-row" style="background: #eff6ff">
+                <span style="font-size: 1.5rem; margin-right: 12px">✅</span>
+                <div>
+                  <b>Точка Б (После):</b>
+                  <p style="font-size: 0.9rem; margin: 0">
+                    Сдала ЕГЭ на 94 балла. Всего 1 ошибка в тесте!
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="case-img-side">
+              <img
+                src="img/Полина ученица .webp"
+                alt="Отзыв Полины"
+                class="case-student-photo"
+                onclick="openLightbox(this.src)"
+                style="cursor: zoom-in"
+              />
+            </div>
+          </div>
+
+          <div class="case-card">
+            <div class="case-info-side">
+              <span class="case-badge">Екатерина, 11 класс</span>
+              <h3 style="color: var(--blue-border); margin-top: 0">
+                Результат: 81 балл
+              </h3>
+              <p style="font-size: 0.9rem; color: #6b7280; margin-bottom: 20px">
+                Курс подготовки: 8 месяцев
+              </p>
+
+              <div class="case-result-row">
+                <span style="font-size: 1.5rem; margin-right: 12px">❌</span>
+                <div>
+                  <b>Точка А (До):</b>
+                  <p style="font-size: 0.9rem; margin: 0">
+                    Писала пробники на 60, не получалось писать сочинения.
+                  </p>
+                </div>
+              </div>
+              <div class="case-result-row" style="background: #eff6ff">
+                <span style="font-size: 1.5rem; margin-right: 12px">✅</span>
+                <div>
+                  <b>Точка Б (После):</b>
+                  <p style="font-size: 0.9rem; margin: 0">
+                    Сдала на 81 балл. Поступила на бюджет в МПГУ.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="case-img-side">
+              <img
+                src="img/Екатерина ученица.webp"
+                alt="Отзыв Екатерины"
+                class="case-student-photo"
+                onclick="openLightbox(this.src)"
+                style="cursor: zoom-in"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="education-header">
+          <div style="font-size: 3rem; color: #dc2626; line-height: 1">🎓</div>
+          <div>
+            <h3>Образование и квалификация</h3>
+            <p style="font-weight: 600; color: #b91c1c">
+              Красный диплом МГУ им М.В. Ломоносова.
+            </p>
+          </div>
+        </div>
+
+        <div class="diplomas-container">
+          <div class="diploma-row-three">
+            <img
+              src="img/дип1.webp"
+              alt="Диплом"
+              class="diploma-img-three"
+              onclick="openLightbox(this.src)"
+            />
+            <img
+              src="img/дип2.webp"
+              alt="Приложение"
+              class="diploma-img-three"
+              onclick="openLightbox(this.src)"
+            />
+            <img
+              src="img/Образование.png"
+              alt="Сертификат"
+              class="diploma-img-three"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+
+          <div class="diploma-row-one">
+            <img
+              src="img/уд.webp"
+              alt="Удостоверение"
+              class="diploma-img-one-hor"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+        </div>
+        <p
+          style="
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-top: 10px;
+          "
+        >
+          Нажмите на документ, чтобы увеличить
+        </p>
+      </section>
+
+      <div class="footer-cta" id="form">
+        <h2>Начните подготовку к ЕГЭ уже сегодня!</h2>
+        <p>Запишитесь на бесплатную консультацию.</p>
+        <button
+          class="btn-primary"
+          style="display: inline-block; width: auto; margin-top: 20px"
+        >
+          Записаться
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function openLightbox(src) {
+        const lightbox = document.getElementById("lightbox");
+        const img = document.getElementById("lightbox-img");
+        img.src = src;
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById("lightbox");
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+    </script>
+  </body>
+</html>
